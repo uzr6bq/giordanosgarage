@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <title>Giordano's Garage</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <!-- Font Awesome for social icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
   <style>
     body {
       font-family: 'Segoe UI', sans-serif;
@@ -59,43 +61,62 @@
     }
 
     footer a {
-      margin: 0 10px;
-      color: #ccc;
+      margin: 0 12px;
       text-decoration: none;
+      color: #ccc;
+      font-size: 1rem;
+    }
+
+    footer a i {
+      margin-right: 6px;
     }
 
     footer a:hover {
       color: #fff;
     }
-
-    footer i {
-      margin-right: 6px;
-    }
   </style>
 </head>
+
 <body>
 
   <header>
     <h1>Giordano's Garage</h1>
     <h2>A channel dedicated to helping you with your small engine repair</h2>
+
+    <!-- Bold YouTube link under subtitle -->
+    <p style="margin-top: 10px;">
+      <a href="https://www.youtube.com/@GiordanosGarage" target="_blank" style="color:#0066cc; text-decoration:none;">
+        <strong>Here is my channel, thanks for visiting!</strong>
+      </a>
+    </p>
   </header>
 
   <div class="video-container">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/Lha3hFaXd54?si=Tae2WgcC6rCOEh8I" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe
+      src="https://www.youtube.com/embed/Lha3hFaXd54?si=Tae2WgcC6rCOEh8I"
+      title="YouTube video player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
   </div>
 
   <footer>
     <p>&copy; 2025 Giordano's Garage. All rights reserved.</p>
+
     <div style="margin-top: 10px;">
       <a href="https://www.youtube.com/@GiordanosGarage" target="_blank">
         <i class="fab fa-youtube"></i>YouTube
       </a>
+
       <a href="https://www.instagram.com/GiordanosGarage" target="_blank">
         <i class="fab fa-instagram"></i>Instagram
       </a>
+
       <a href="https://www.facebook.com/GiordanosGarage" target="_blank">
         <i class="fab fa-facebook"></i>Facebook
       </a>
+
       <a href="https://twitter.com/GiordanosGarage" target="_blank">
         <i class="fab fa-x-twitter"></i>X
       </a>
