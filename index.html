@@ -2,126 +2,397 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Giordano's Garage</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giordano's Garage | Small Engine Repair Videos</title>
+  <meta name="description" content="Concise, easy-to-follow small engine repair videos: lawn mowers, trimmers, tillers, generators, snowblowers, and a 1986 Chevy C20.">
+  <meta property="og:title" content="Giordano's Garage">
+  <meta property="og:description" content="Small engine repair videos on YouTube. Watch the newest upload and the most-watched fixes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.giordanosgarage.com/">
 
-  <!-- Font Awesome for social icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
+    :root {
+      --bg: #15171a;
+      --panel: #1f2226;
+      --panel-2: #272b30;
+      --line: #33383f;
+      --text: #f2f2f0;
+      --muted: #a7adb5;
+      --accent: #f5a524;      /* safety orange / shop yellow */
+      --yt: #ff0033;          /* YouTube red for watch/subscribe */
+      --yt-hover: #d9002b;
+      --radius: 12px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Segoe UI', sans-serif;
       margin: 0;
-      padding: 0;
-      background-color: #f9f9f9;
-      color: #333;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      text-align: center;
-      padding: 30px 20px 10px;
-    }
+    a { color: inherit; }
 
-    header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 
-    header h2 {
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: #555;
-      margin-top: 0;
-    }
+    h1, h2, h3, .brand { font-family: "Oswald", "Segoe UI", sans-serif; letter-spacing: .01em; }
 
-    .video-container {
-      display: flex;
-      justify-content: center;
-      padding: 20px;
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 20px; border-radius: 999px;
+      font-weight: 600; font-size: .98rem; text-decoration: none;
+      transition: background .15s, transform .15s, border-color .15s;
+      white-space: nowrap;
     }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-yt { background: var(--yt); color: #fff; }
+    .btn-yt:hover { background: var(--yt-hover); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--muted); }
+    .btn-sm { padding: 8px 14px; font-size: .9rem; }
 
-    iframe {
-      width: 100%;
-      max-width: 720px;
-      height: 405px;
-      border: none;
-      border-radius: 8px;
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(21, 23, 26, .92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; text-decoration: none; text-transform: uppercase; }
+    .brand i { color: var(--accent); }
+    .nav { display: flex; align-items: center; gap: 18px; }
+    .nav a.link { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    .nav a.link:hover { color: var(--text); }
 
-    footer {
-      background-color: #222;
-      color: #ccc;
-      text-align: center;
-      padding: 20px;
-      font-size: 0.9rem;
-      margin-top: auto;
+    /* ---------- Hero / latest ---------- */
+    .hero { padding: 40px 0 28px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); font-weight: 600; font-size: .85rem;
+      text-transform: uppercase; letter-spacing: .12em;
     }
-
-    footer a {
-      margin: 0 12px;
-      text-decoration: none;
-      color: #ccc;
-      font-size: 1rem;
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yt); box-shadow: 0 0 0 4px rgba(255,0,51,.18); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: center; margin-top: 14px; }
+    .player {
+      position: relative; aspect-ratio: 16 / 9; width: 100%;
+      border-radius: var(--radius); overflow: hidden; background: #000;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
     }
-
-    footer a i {
-      margin-right: 6px;
+    .player iframe, .player img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .player button.play {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      border: 0; padding: 0; cursor: pointer; background: transparent;
     }
+    .player button.play::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 78px; height: 54px; transform: translate(-50%, -50%);
+      border-radius: 14px; background: var(--yt);
+      transition: transform .15s;
+    }
+    .player button.play::before {
+      content: ""; position: absolute; left: 50%; top: 50%; z-index: 1;
+      transform: translate(-35%, -50%);
+      border-style: solid; border-width: 12px 0 12px 20px;
+      border-color: transparent transparent transparent #fff;
+    }
+    .player button.play:hover::after { transform: translate(-50%, -50%) scale(1.08); }
+    .hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); line-height: 1.12; margin: 10px 0 10px; }
+    .meta { color: var(--muted); font-size: .95rem; display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero p.desc { color: #d3d6da; margin: 16px 0 22px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-    footer a:hover {
-      color: #fff;
+    /* ---------- Sections ---------- */
+    section.block { padding: 36px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .section-head h2 { margin: 0; font-size: 1.9rem; text-transform: uppercase; }
+    .section-head p { margin: 4px 0 0; color: var(--muted); }
+    .section-head a { color: var(--accent); text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .section-head a:hover { text-decoration: underline; }
+
+    .grid { display: grid; gap: 20px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); overflow: hidden; text-decoration: none;
+      transition: transform .15s, border-color .15s, background .15s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--panel-2); }
+    .thumb { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+    .card:hover .thumb img { transform: scale(1.04); }
+    .rank {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--accent); color: #15171a;
+      font-family: "Oswald", sans-serif; font-weight: 700; font-size: 1rem;
+      min-width: 34px; height: 34px; border-radius: 8px;
+      display: grid; place-items: center; padding: 0 8px;
+    }
+    .views-badge {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(0,0,0,.78); color: #fff; font-size: .8rem; font-weight: 600;
+      padding: 3px 8px; border-radius: 6px;
+    }
+    .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card h3 { font-family: "Inter", sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.35; margin: 0; }
+    .card .sub { color: var(--muted); font-size: .85rem; margin-top: auto; }
+    .card .watch { color: var(--yt); font-weight: 600; font-size: .85rem; }
+
+    /* ---------- Subscribe band ---------- */
+    .cta {
+      margin: 24px 0 48px;
+      background: linear-gradient(135deg, #2a2116 0%, #1f2226 60%);
+      border: 1px solid #4a3a1f; border-radius: 18px;
+      padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .cta h2 { margin: 0 0 6px; font-size: 1.9rem; text-transform: uppercase; }
+    .cta p { margin: 0; color: #d3d6da; max-width: 620px; }
+    .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .topics span { border: 1px solid #4a3a1f; color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: .85rem; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 28px 0 36px; color: var(--muted); font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .social { display: flex; gap: 18px; flex-wrap: wrap; }
+    .social a { text-decoration: none; color: var(--muted); }
+    .social a:hover { color: var(--text); }
+    .social i { margin-right: 6px; }
+
+    .skeleton { background: linear-gradient(90deg, #22262b 0%, #2b3036 50%, #22262b 100%); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 16px; }
+      .nav a.link { display: none; }
+      .brand { font-size: 1.1rem; white-space: nowrap; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: start; }
+      .cta { padding: 24px; }
+      .hero { padding-top: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
 
 <body>
-
-  <header>
-    <h1>Giordano's Garage</h1>
-    <h2>A channel dedicated to helping you with your small engine repair</h2>
-
-    <!-- Bold YouTube link under subtitle -->
-    <p style="margin-top: 10px;">
-      <a href="https://www.youtube.com/@GiordanosGarage" target="_blank" style="color:#0066cc; text-decoration:none;">
-        <strong>Here is my channel, thanks for visiting!</strong>
-      </a>
-    </p>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#"><i class="fa-solid fa-wrench"></i>Giordano's Garage</a>
+      <nav class="nav">
+        <a class="link" href="#latest">Latest</a>
+        <a class="link" href="#popular">Most watched</a>
+        <a class="btn btn-yt btn-sm" id="nav-subscribe" href="https://www.youtube.com/@GiordanosGarage?sub_confirmation=1" target="_blank" rel="noopener">
+          <i class="fab fa-youtube"></i>Subscribe
+        </a>
+      </nav>
+    </div>
   </header>
 
-  <div class="video-container">
-    <iframe
-      src="https://www.youtube.com/embed/Lha3hFaXd54?si=Tae2WgcC6rCOEh8I"
-      title="YouTube video player"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
-  </div>
+  <main>
+    <!-- Newest upload (filled in from videos_claude.json) -->
+    <section class="hero" id="latest">
+      <div class="wrap">
+        <span class="eyebrow"><span class="dot"></span>Newest video</span>
+        <div class="hero-grid">
+          <div class="player skeleton" id="latest-player"></div>
+          <div>
+            <h1 id="latest-title">Small engine repair, explained step by step</h1>
+            <div class="meta" id="latest-meta"></div>
+            <p class="desc" id="latest-desc">Concise, informative videos about fixing lawn mowers, trimmers, tillers, generators and snowblowers, plus restoring a 1986 Chevy C20.</p>
+            <div class="actions">
+              <a class="btn btn-yt" id="latest-watch" href="https://www.youtube.com/@GiordanosGarage/videos" target="_blank" rel="noopener">
+                <i class="fab fa-youtube"></i>Watch on YouTube
+              </a>
+              <a class="btn btn-ghost" href="https://www.youtube.com/@GiordanosGarage?sub_confirmation=1" target="_blank" rel="noopener">
+                <i class="fa-solid fa-bell"></i>Subscribe
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top performing -->
+    <section class="block" id="popular">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Most watched</h2>
+            <p>The fixes people come back to most.</p>
+          </div>
+          <a href="https://www.youtube.com/@GiordanosGarage/videos?view=0&sort=p" target="_blank" rel="noopener">See all popular videos <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="grid grid-3" id="top-grid"></div>
+      </div>
+    </section>
+
+    <!-- More recent uploads -->
+    <section class="block" id="recent">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Recent uploads</h2>
+            <p>Fresh from the garage.</p>
+          </div>
+          <a href="https://www.youtube.com/@GiordanosGarage/videos" target="_blank" rel="noopener">All videos <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="grid grid-4" id="recent-grid"></div>
+      </div>
+    </section>
+
+    <!-- Subscribe call to action -->
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Got a machine that won't start?</h2>
+          <p>Subscribe for new repair walkthroughs. If you know a better way to do something, leave a comment on the video. I'm always learning too.</p>
+          <div class="topics">
+            <span>Lawn mowers</span><span>Carburetors</span><span>Trimmers</span><span>Tillers</span><span>Generators</span><span>Snowblowers</span><span>1986 Chevy C20</span>
+          </div>
+        </div>
+        <a class="btn btn-yt" href="https://www.youtube.com/@GiordanosGarage?sub_confirmation=1" target="_blank" rel="noopener">
+          <i class="fab fa-youtube"></i>Subscribe on YouTube
+        </a>
+      </div>
+    </div>
+  </main>
 
   <footer>
-    <p>&copy; 2025 Giordano's Garage. All rights reserved.</p>
-
-    <div style="margin-top: 10px;">
-      <a href="https://www.youtube.com/@GiordanosGarage" target="_blank">
-        <i class="fab fa-youtube"></i>YouTube
-      </a>
-
-      <a href="https://www.instagram.com/GiordanosGarage" target="_blank">
-        <i class="fab fa-instagram"></i>Instagram
-      </a>
-
-      <a href="https://www.facebook.com/GiordanosGarage" target="_blank">
-        <i class="fab fa-facebook"></i>Facebook
-      </a>
-
-      <a href="https://twitter.com/GiordanosGarage" target="_blank">
-        <i class="fab fa-x-twitter"></i>X
-      </a>
+    <div class="wrap">
+      <div>&copy; <span id="year">2026</span> Giordano's Garage. All rights reserved.</div>
+      <div class="social">
+        <a href="https://www.youtube.com/@GiordanosGarage" target="_blank" rel="noopener"><i class="fab fa-youtube"></i>YouTube</a>
+        <a href="https://www.instagram.com/GiordanosGarage" target="_blank" rel="noopener"><i class="fab fa-instagram"></i>Instagram</a>
+        <a href="https://www.facebook.com/GiordanosGarage" target="_blank" rel="noopener"><i class="fab fa-facebook"></i>Facebook</a>
+        <a href="https://twitter.com/GiordanosGarage" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i>X</a>
+      </div>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const watchUrl = (id) => "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        Object.entries(attrs || {}).forEach(([k, v]) => {
+          if (k === "text") node.textContent = v; else node.setAttribute(k, v);
+        });
+        (children || []).forEach((c) => c && node.appendChild(c));
+        return node;
+      }
+
+      function formatViews(n) {
+        if (n == null) return "";
+        if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M views";
+        if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K views";
+        return n + (n === 1 ? " view" : " views");
+      }
+
+      function timeAgo(iso) {
+        if (!iso) return "";
+        const secs = (Date.now() - new Date(iso).getTime()) / 1000;
+        const units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+        for (const [name, s] of units) {
+          const v = Math.floor(secs / s);
+          if (v >= 1) return v + " " + name + (v > 1 ? "s" : "") + " ago";
+        }
+        return "just now";
+      }
+
+      function card(v, rank) {
+        const sub = [formatViews(v.views), timeAgo(v.published)].filter(Boolean).join(" · ");
+        return el("a", { class: "card", href: watchUrl(v.id), target: "_blank", rel: "noopener" }, [
+          el("div", { class: "thumb" }, [
+            el("img", { src: v.thumbnail, alt: "", loading: "lazy", width: "480", height: "270" }),
+            rank ? el("span", { class: "rank", text: "#" + rank }) : null,
+            rank && v.views ? el("span", { class: "views-badge", text: formatViews(v.views) }) : null,
+          ]),
+          el("div", { class: "body" }, [
+            el("h3", { text: v.title }),
+            el("div", { class: "sub", text: rank ? timeAgo(v.published) : sub }),
+            el("span", { class: "watch", text: "Watch on YouTube →" }),
+          ]),
+        ]);
+      }
+
+      function renderLatest(v) {
+        const player = document.getElementById("latest-player");
+        player.classList.remove("skeleton");
+        // Show a lightweight thumbnail first; load the real player on click.
+        const img = el("img", { src: "https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg", alt: v.title });
+        img.addEventListener("load", () => { if (img.naturalWidth <= 120) img.src = v.thumbnail; });
+        img.addEventListener("error", () => { img.src = v.thumbnail; });
+        const btn = el("button", { class: "play", type: "button", "aria-label": "Play " + v.title });
+        btn.addEventListener("click", () => {
+          player.replaceChildren(el("iframe", {
+            src: "https://www.youtube.com/embed/" + encodeURIComponent(v.id) + "?autoplay=1&rel=0",
+            title: v.title,
+            allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+            referrerpolicy: "strict-origin-when-cross-origin",
+            allowfullscreen: "",
+          }));
+        });
+        player.replaceChildren(img, btn);
+
+        document.getElementById("latest-title").textContent = v.title;
+        document.getElementById("latest-meta").replaceChildren(
+          el("span", { text: "Posted " + timeAgo(v.published) }),
+          v.views ? el("span", { text: formatViews(v.views) }) : null
+        );
+        if (v.description) document.getElementById("latest-desc").textContent = v.description;
+        document.getElementById("latest-watch").href = watchUrl(v.id);
+      }
+
+      fetch("videos_claude.json?ts=" + Date.now())
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((data) => {
+          if (data.latest) renderLatest(data.latest);
+          const top = document.getElementById("top-grid");
+          (data.top || []).forEach((v, i) => top.appendChild(card(v, i + 1)));
+          const recent = document.getElementById("recent-grid");
+          (data.recent || []).forEach((v) => recent.appendChild(card(v)));
+          if (!(data.recent || []).length) document.getElementById("recent").hidden = true;
+        })
+        .catch(() => {
+          // If the video list can't load, keep the page useful: point to the channel.
+          const player = document.getElementById("latest-player");
+          player.classList.remove("skeleton");
+          player.replaceChildren(el("iframe", {
+            src: "https://www.youtube.com/embed/videoseries?list=UUTGMTM02Jh3hHY-_pd-fJWg",
+            title: "Giordano's Garage uploads", allowfullscreen: "",
+            allow: "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+          }));
+          document.getElementById("popular").hidden = true;
+          document.getElementById("recent").hidden = true;
+        });
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,47 @@
+name: Update YouTube videos
+
+# Refreshes videos_claude.json so the homepage always shows the newest upload
+# and the most-watched videos. Runs every 6 hours and can be started by hand
+# from the Actions tab ("Run workflow").
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh video list
+        env:
+          # Optional. Add a repository secret named YOUTUBE_API_KEY to rank
+          # "most watched" across every upload. Without it, the newest video
+          # still updates automatically from the channel's RSS feed.
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/update_videos_claude.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- videos_claude.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add videos_claude.json
+          git commit -m "Update YouTube video list"
+          git push
