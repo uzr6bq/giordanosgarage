@@ -163,13 +163,13 @@
       margin-top: 20px;
       background: linear-gradient(135deg, #2a2116 0%, #1f2226 60%);
       border: 1px solid #4a3a1f; border-radius: 14px;
-      padding: 12px 12px 12px 18px;
-      display: flex; align-items: center; gap: 12px 14px;
+      padding: 14px 20px;
+      display: flex; align-items: baseline; gap: 6px 18px; flex-wrap: wrap;
     }
     .intro h2 { margin: 0; font-size: 1.05rem; text-transform: uppercase; white-space: nowrap; }
-    .topics { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; min-width: 0; }
-    .topics span { border: 1px solid #4a3a1f; color: var(--accent); border-radius: 999px; padding: 2px 8px; font-size: .76rem; white-space: nowrap; }
-    .intro .btn { flex-shrink: 0; }
+    .topics { display: flex; flex-wrap: wrap; gap: 4px 0; color: #d3d6da; font-size: .92rem; }
+    .topics span { white-space: nowrap; }
+    .topics span:not(:last-child)::after { content: "\00b7"; color: var(--accent); font-weight: 700; margin: 0 10px; }
 
     /* ---------- Support ---------- */
     .support { margin: 0 0 56px; }
@@ -200,8 +200,6 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
-      .intro { flex-wrap: wrap; }
-      .intro .topics { order: 3; flex-basis: 100%; }
       .tiers { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -214,7 +212,6 @@
       .section-head { flex-direction: column; align-items: start; }
       .intro { padding: 14px 16px; }
       .intro h2 { white-space: normal; }
-      .intro .btn { order: 4; width: 100%; justify-content: center; }
       .tiers { grid-template-columns: 1fr; }
       .hero { padding-top: 18px; }
     }
@@ -248,9 +245,6 @@
         <div class="topics">
           <span>Lawn mowers</span><span>Carburetors</span><span>Trimmers</span><span>Tillers</span><span>Generators</span><span>Snowblowers</span><span>1986 Chevy C20</span>
         </div>
-        <a class="btn btn-yt btn-sm" href="https://www.youtube.com/@GiordanosGarage?sub_confirmation=1" target="_blank" rel="noopener">
-          <i class="fab fa-youtube"></i>Subscribe on YouTube
-        </a>
       </div>
     </div>
 
