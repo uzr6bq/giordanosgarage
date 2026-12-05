@@ -168,8 +168,7 @@
 
     /* ---------- Support ---------- */
     .support { margin: 0 0 56px; }
-    .support-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
-    .tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .tier {
       display: flex; flex-direction: column; gap: 4px; text-decoration: none;
       background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
@@ -180,15 +179,6 @@
     .tier strong { font-family: "Oswald", sans-serif; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .02em; }
     .tier .price { color: var(--muted); font-size: .9rem; }
     .tier .what { color: #d3d6da; font-size: .9rem; margin-top: 4px; }
-    .tip {
-      background: var(--panel); border: 1px solid #4a3a1f; border-radius: var(--radius); padding: 20px;
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
-    }
-    .tip h3 { margin: 0; font-size: 1.25rem; text-transform: uppercase; }
-    .tip p { margin: 0; color: #d3d6da; font-size: .92rem; }
-    .tip img { width: 170px; height: 170px; border-radius: 10px; background: #fff; padding: 8px; }
-    .btn-venmo { background: #008cff; color: #fff; }
-    .btn-venmo:hover { background: #0074d4; }
     .support-note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
 
     /* ---------- Footer ---------- */
@@ -205,7 +195,7 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
-      .support-grid { grid-template-columns: 1fr; }
+      .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -217,7 +207,6 @@
       .section-head { flex-direction: column; align-items: start; }
       .cta { padding: 24px; }
       .tiers { grid-template-columns: 1fr; }
-      .tip img { display: none; }
       .hero { padding-top: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -346,15 +335,6 @@
               <span class="what">Big-ticket tools and shop upgrades.</span>
             </a>
           </div>
-
-          <!-- One-time tip via Venmo. Hidden until a Venmo username is set below in VENMO_USERNAME. -->
-          <div class="tip" id="tip" hidden>
-            <i class="fa-solid fa-mug-hot" style="color: var(--accent); font-size: 1.6rem;"></i>
-            <h3>Buy me a coffee</h3>
-            <p>Not ready for a membership? A one-time tip of any amount helps too.</p>
-            <img id="tip-qr" src="venmo-qr.png" alt="Venmo QR code" width="170" height="170" loading="lazy">
-            <a class="btn btn-venmo btn-sm" id="tip-link" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-mug-hot"></i>Tip with Venmo</a>
-          </div>
         </div>
         <p class="support-note">Memberships are handled by YouTube and come with member perks on the channel. Totally optional: watching, liking, and subscribing helps a ton too.</p>
       </div>
@@ -375,12 +355,6 @@
     (function () {
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      // Venmo tip card: set your Venmo username (without the @) to turn it on.
-      const VENMO_USERNAME = "";
-      if (VENMO_USERNAME) {
-        document.getElementById("tip-link").href = "https://venmo.com/u/" + encodeURIComponent(VENMO_USERNAME);
-        document.getElementById("tip").hidden = false;
-      }
 
       const watchUrl = (id) => "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
 
