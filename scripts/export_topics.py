@@ -37,6 +37,21 @@ INDEX = ROOT / "index.html"
 # Topics that have videos but aren't repair-job models in the database.
 EXTRA_TOPICS = ["Snowblowers", "1986 Chevy C20"]
 
+# YouTube playlist for each topic (keys: machine_type from the database, or an
+# EXTRA_TOPICS label). A topic without a playlist is shown as plain text.
+PLAYLISTS = {
+    "Push Mower": "PLWXirdRQj5sMFpJiPWC8SiTjgT6qN_IT_",
+    "Riding Mower": "PLWXirdRQj5sN0i1sOlIY8tGVj0HDbcQku",
+    "Weedwacker": "PLWXirdRQj5sO-JISRx75sn7mOw7kHNaW8",
+    "Trimmer Mower": "PLWXirdRQj5sO-JISRx75sn7mOw7kHNaW8",  # shares the Weedwacker playlist
+    "Chainsaw": "PLWXirdRQj5sNZ9SNpn3THM46Sxabn0AZ1",
+    "Generator": "PLWXirdRQj5sNgi8bfpwoOZgEszRb3HTWa",
+    "Leaf Blower": "PLWXirdRQj5sPGp9B2Drtz2iPmss2fz0NR",
+    "Tiller": "PLWXirdRQj5sPKNw-f-JCwSZR92emfkrUD",
+    "Snowblowers": "PLZ3Bb8D2y6R4",
+    "1986 Chevy C20": "PLWXirdRQj5sM3mCGOHRXgPK_8gKLD73BT",
+}
+
 QUERY = """
     select machine_type, make, count(*) as n_models
     from garage.machine_model
@@ -75,21 +90,30 @@ def load() -> pd.DataFrame:
     return df_models
 
 
-def build(df_models: pd.DataFrame) -> tuple[list[str], list[str]]:
+def build(df_models: pd.DataFrame) -> tuple[list[tuple[str, str | None]], list[str]]:
     df_types = (
         df_models.groupby("machine_type", as_index=False)["n_models"].sum()
         .sort_values(["n_models", "machine_type"], ascending=[False, True])
     )
     df_types = df_types[~df_types["machine_type"].str.lower().isin(["", "other"])]
-    types = [plural(t) for t in df_types["machine_type"]]
-    types += [x for x in EXTRA_TOPICS if x not in types]
+    types = [(plural(t), PLAYLISTS.get(t)) for t in df_types["machine_type"]]
+    labels = {label for label, _ in types}
+    types += [(x, PLAYLISTS.get(x)) for x in EXTRA_TOPICS if x not in labels]
     brands = sorted({m for m in df_models["make"] if m}, key=str.lower)
     return types, brands
 
 
-def render(types: list[str], brands: list[str]) -> str:
+def topic_html(label: str, playlist: str | None) -> str:
+    text = html.escape(label)
+    if not playlist:
+        return f"<span>{text}</span>"
+    url = "https://www.youtube.com/playlist?list=" + html.escape(playlist)
+    return f'<span><a href="{url}" target="_blank" rel="noopener">{text}</a></span>'
+
+
+def render(types: list[tuple[str, str | None]], brands: list[str]) -> str:
     pad = " " * 10
-    spans = "".join(f"<span>{html.escape(t)}</span>" for t in types)
+    spans = "".join(topic_html(label, pl) for label, pl in types)
     brand_spans = "".join(f"<span>{html.escape(b)}</span>" for b in brands)
     return (
         f"{START}\n"
@@ -106,7 +130,7 @@ def main() -> int:
     args = ap.parse_args()
 
     types, brands = build(load())
-    print("Types: ", ", ".join(types))
+    print("Types: ", ", ".join(f"{t} ({pl or 'no playlist'})" for t, pl in types))
     print("Brands:", ", ".join(brands))
     if args.dry_run:
         return 0
