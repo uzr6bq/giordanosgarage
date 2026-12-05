@@ -52,6 +52,11 @@
     }
     textarea { min-height: 160px; resize: vertical; }
     input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .more { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 18px; }
+    .more summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: .92rem; }
+    .more summary .opt { color: var(--muted); font-weight: 400; }
+    .more[open] summary { border-bottom: 1px solid var(--line); }
+    .more-body { padding: 16px 14px 0; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
     .submit { width: 100%; padding: 13px 20px; font-size: 1rem; background: var(--accent); color: #15171a; }
@@ -136,6 +141,45 @@
             <textarea id="message" name="message" required maxlength="5000"></textarea>
           </div>
 
+          <details class="more">
+            <summary>Tell me a bit more <span class="opt">(optional)</span></summary>
+            <div class="more-body">
+              <div class="field">
+                <label for="found_via">How did you find the channel?</label>
+                <select id="found_via" name="found_via">
+                  <option value="">Choose one</option>
+                  <option>YouTube search</option>
+                  <option>YouTube recommended it</option>
+                  <option>Google or another search engine</option>
+                  <option>X (Twitter)</option>
+                  <option>A friend or family member</option>
+                  <option>Forum, Reddit or Facebook group</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="equipment">What are you working on?</label>
+                  <input type="text" id="equipment" name="equipment" maxlength="150" placeholder="e.g. Briggs &amp; Stratton mower, '86 C20">
+                </div>
+                <div class="field">
+                  <label for="experience">Your wrenching experience</label>
+                  <select id="experience" name="experience">
+                    <option value="">Choose one</option>
+                    <option>Just getting started</option>
+                    <option>Weekend DIYer</option>
+                    <option>Pretty experienced</option>
+                    <option>Professional mechanic</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="location">Where are you located?</label>
+                <input type="text" id="location" name="location" maxlength="100" autocomplete="address-level1" placeholder="State or country">
+              </div>
+            </div>
+          </details>
+
           <button type="submit" class="btn submit" id="submit-btn"><i class="fa-solid fa-paper-plane"></i>Send message</button>
           <p class="note">Your email is only used to reply to you. See the <a href="/privacy.html">Privacy Policy</a>.</p>
           <div class="status" id="status" role="status" aria-live="polite"></div>
@@ -181,6 +225,19 @@
         }
 
         const data = Object.fromEntries(new FormData(form));
+        // Leave unanswered optional questions out of the email.
+        // Readable labels for the email you receive.
+        const labels = {
+          found_via: "How they found the channel",
+          equipment: "Working on",
+          experience: "Experience",
+          location: "Location"
+        };
+        for (const [k, label] of Object.entries(labels)) {
+          const v = String(data[k] || "").trim();
+          delete data[k];
+          if (v) data[label] = v;
+        }
         data.subject = "[" + data.topic + "] message from " + data.name + " via giordanosgarage.com";
         data.replyto = data.email;
 
