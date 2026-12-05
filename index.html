@@ -166,6 +166,21 @@
     .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .topics span { border: 1px solid #4a3a1f; color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: .85rem; }
 
+    /* ---------- Support ---------- */
+    .support { margin: 0 0 56px; }
+    .tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .tier {
+      display: flex; flex-direction: column; gap: 4px; text-decoration: none;
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+      transition: border-color .15s, transform .15s;
+    }
+    .tier:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .tier i { color: var(--accent); font-size: 1.2rem; margin-bottom: 6px; }
+    .tier strong { font-family: "Oswald", sans-serif; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .02em; }
+    .tier .price { color: var(--muted); font-size: .9rem; }
+    .tier .what { color: #d3d6da; font-size: .9rem; margin-top: 4px; }
+    .support-note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
+
     /* ---------- Footer ---------- */
     footer { border-top: 1px solid var(--line); padding: 28px 0 36px; color: var(--muted); font-size: .9rem; }
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
@@ -180,6 +195,7 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -190,6 +206,7 @@
       .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .section-head { flex-direction: column; align-items: start; }
       .cta { padding: 24px; }
+      .tiers { grid-template-columns: 1fr; }
       .hero { padding-top: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -280,11 +297,53 @@
         </a>
       </div>
     </div>
+
+    <!-- Support the channel -->
+    <section class="block support" id="support">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Support the garage</h2>
+            <p>Every video is made on a shoestring. If the channel has saved you a repair bill, here's how you can help keep it going.</p>
+          </div>
+          <a href="https://www.youtube.com/@GiordanosGarage/join" target="_blank" rel="noopener">Join on YouTube <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="support-grid">
+          <div class="tiers">
+            <a class="tier" href="https://www.youtube.com/@GiordanosGarage/join" target="_blank" rel="noopener">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              <strong>Parts fund</strong>
+              <span class="price">$2.99/month</span>
+              <span class="what">Covers gaskets, plugs, and carb kits for the next project.</span>
+            </a>
+            <a class="tier" href="https://www.youtube.com/@GiordanosGarage/join" target="_blank" rel="noopener">
+              <i class="fa-solid fa-video"></i>
+              <strong>Improve production value</strong>
+              <span class="price">$9.99/month</span>
+              <span class="what">Better cameras, lights, and audio so you can see every bolt.</span>
+            </a>
+            <a class="tier" href="https://www.youtube.com/@GiordanosGarage/join" target="_blank" rel="noopener">
+              <i class="fa-solid fa-tractor"></i>
+              <strong>Buy machines to work on</strong>
+              <span class="price">$24.99/month</span>
+              <span class="what">Helps bring more broken engines into the garage.</span>
+            </a>
+            <a class="tier" href="https://www.youtube.com/@GiordanosGarage/join" target="_blank" rel="noopener">
+              <i class="fa-solid fa-warehouse"></i>
+              <strong>Capital improvement</strong>
+              <span class="price">$299.99/month</span>
+              <span class="what">Big-ticket tools and shop upgrades.</span>
+            </a>
+          </div>
+        </div>
+        <p class="support-note">Memberships are handled by YouTube and come with member perks on the channel. Totally optional: watching, liking, and subscribing helps a ton too.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <div>&copy; <span id="year">2026</span> Giordano's Garage. All rights reserved. &middot; <a href="/contact" style="color: inherit;">Contact</a> &middot; <a href="/privacy.html" style="color: inherit;">Privacy Policy</a></div>
+      <div>&copy; <span id="year">2026</span> Giordano's Garage. All rights reserved. &middot; <a href="#support" style="color: inherit;">Support</a> &middot; <a href="/contact" style="color: inherit;">Contact</a> &middot; <a href="/privacy.html" style="color: inherit;">Privacy Policy</a></div>
       <div class="social">
         <a href="https://www.youtube.com/@GiordanosGarage" target="_blank" rel="noopener"><i class="fab fa-youtube"></i>YouTube</a>
         <a href="https://twitter.com/GiordanosGarage" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i>X</a>
@@ -295,6 +354,7 @@
   <script>
     (function () {
       document.getElementById("year").textContent = new Date().getFullYear();
+
 
       const watchUrl = (id) => "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
 
