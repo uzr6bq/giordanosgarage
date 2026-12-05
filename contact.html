@@ -7,6 +7,10 @@
   <meta name="description" content="Send a message to Giordano's Garage: questions about a repair video, video ideas, or anything else.">
   <link rel="canonical" href="https://www.giordanosgarage.com/contact">
 
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,7 +36,7 @@
     .topbar { border-bottom: 1px solid var(--line); background: rgba(21, 23, 26, .92); }
     .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; max-width: 1180px; }
     .brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 700; text-decoration: none; text-transform: uppercase; color: var(--text); }
-    .brand i { color: var(--accent); }
+    .brand-logo { width: 40px; height: 40px; border-radius: 50%; display: block; flex-shrink: 0; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: .9rem; text-decoration: none; background: var(--yt); color: #fff; white-space: nowrap; border: 0; cursor: pointer; font-family: inherit; }
     .btn:hover { background: var(--yt-hover); }
     .nav { display: flex; align-items: center; gap: 18px; }
@@ -93,7 +97,7 @@
 <body>
   <header class="topbar">
     <div class="wrap">
-      <a class="brand" href="/"><i class="fa-solid fa-wrench"></i>Giordano's Garage</a>
+      <a class="brand" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="" width="40" height="40">Giordano's Garage</a>
       <nav class="nav">
         <a class="link" href="/"><i class="fa-solid fa-house"></i>Home</a>
         <a class="link hide-sm" href="/#latest">Latest videos</a>
