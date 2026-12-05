@@ -43,6 +43,7 @@ PLAYLISTS = {
     "Push Mower": "PLWXirdRQj5sMFpJiPWC8SiTjgT6qN_IT_",
     "Riding Mower": "PLWXirdRQj5sN0i1sOlIY8tGVj0HDbcQku",
     "Weedwacker": "PLWXirdRQj5sO-JISRx75sn7mOw7kHNaW8",
+    "Trimmer Mower": "PLWXirdRQj5sO-JISRx75sn7mOw7kHNaW8",  # shares the Weedwacker playlist
     "Chainsaw": "PLWXirdRQj5sNZ9SNpn3THM46Sxabn0AZ1",
     "Generator": "PLWXirdRQj5sNgi8bfpwoOZgEszRb3HTWa",
     "Leaf Blower": "PLWXirdRQj5sPGp9B2Drtz2iPmss2fz0NR",
