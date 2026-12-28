@@ -24,11 +24,12 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 CHANNEL_ID = "UCTGMTM02Jh3hHY-_pd-fJWg"
@@ -50,10 +51,39 @@ NS = {
 UA = {"User-Agent": "giordanosgarage-site-updater/1.0"}
 
 
+RETRY_WAITS = (15, 60, 180)  # seconds to wait before each new try
+MAX_STALE_DAYS = 3           # an outage longer than this fails the run
+
+
+class SourceUnavailable(Exception):
+    """YouTube kept answering with a temporary error."""
+
+
 def http_get(url: str) -> bytes:
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return resp.read()
+    for wait in (*RETRY_WAITS, None):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as err:
+            if err.code != 429 and err.code < 500:
+                raise  # a real problem, such as a wrong channel ID or API key
+            reason = f"HTTP {err.code}"
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as err:
+            reason = str(err)
+        if wait is None:
+            raise SourceUnavailable(reason)
+        print(f"YouTube unavailable ({reason}); trying again in {wait}s.", file=sys.stderr)
+        time.sleep(wait)
+
+
+def saved_list_is_fresh() -> bool:
+    try:
+        updated = json.loads(OUTPUT.read_text())["updated"]
+        saved = datetime.strptime(updated, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (OSError, ValueError, KeyError):
+        return False
+    return datetime.now(timezone.utc) - saved < timedelta(days=MAX_STALE_DAYS)
 
 
 def thumb(video_id: str) -> str:
@@ -207,4 +237,10 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except SourceUnavailable as err:
+        if not saved_list_is_fresh():
+            sys.exit(f"YouTube unavailable ({err}) and the saved list is over {MAX_STALE_DAYS} days old.")
+        # "::warning::" shows on the run page without failing it.
+        print(f"::warning::YouTube unavailable ({err}); keeping the saved list until the next run.")
